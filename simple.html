@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصيرفي دوبلكس - نسخة مبسطة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 50%, #2c3e50 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #2980b9, #2c3e50);
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        h1 span {
+            color: #3498db;
+            font-weight: bold;
+        }
+        .input-group {
+            margin: 15px 0;
+            text-align: right;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        label i {
+            color: #3498db;
+            margin-left: 8px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+        button {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: linear-gradient(45deg, #2980b9, #2c3e50);
+            transform: translateY(-2px);
+        }
+        .contact-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 4px solid #3498db;
+        }
+        .contact-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .contact-info p {
+            margin: 8px 0;
+            color: #555;
+        }
+        .contact-info strong {
+            color: #3498db;
+        }
+        .dashboard {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .dashboard header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+        .property-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .property-info {
+            padding: 20px;
+        }
+        .property-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .property-info p {
+            margin: 8px 0;
+            color: #555;
+        }
+        .admin-controls {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            border: 2px solid #3498db;
+        }
+        .admin-controls button {
+            margin: 5px;
+            width: auto;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="loginContainer">
+        <h1>مرحبًا بكم في <span>الصيرفي دوبلكس</span></h1>
+        <p><i class="fas fa-star"></i> أفضل المنصات لعرض العقارات الفاخرة <i class="fas fa-star"></i></p>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username"><i class="fas fa-user"></i> اسم المستخدم:</label>
+                <input type="text" id="username" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password"><i class="fas fa-lock"></i> كلمة المرور:</label>
+                <input type="password" id="password" required>
+            </div>
+            
+            <button type="submit"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+        </form>
+
+        <div class="contact-info">
+            <h3><i class="fas fa-phone"></i> معلومات الاتصال:</h3>
+            <p><strong>الاسم:</strong> محمود الصيرفي</p>
+            <p><strong>الهاتف:</strong> 01000315366</p>
+            <p><strong>البريد الإلكتروني:</strong> info@alserfi-duplex.com</p>
+            <p><strong>العنوان:</strong> القاهرة، مصر</p>
+        </div>
+    </div>
+
+    <div class="dashboard" id="dashboard">
+        <!-- سيتم إضافة المحتوى هنا -->
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            console.log('تسجيل الدخول:', username, password);
+            
+            if (username === 'vip' && password === '1') {
+                showDashboard(true);
+            } else {
+                showDashboard(false);
+            }
+        });
+
+        function showDashboard(isAdmin) {
+            document.getElementById('loginContainer').style.display = 'none';
+            const dashboard = document.getElementById('dashboard');
+            dashboard.style.display = 'block';
+            
+            if (isAdmin) {
+                renderAdminDashboard();
+            } else {
+                renderGuestDashboard();
+            }
+        }
+
+        function renderAdminDashboard() {
+            const dashboard = document.getElementById('dashboard');
+            dashboard.innerHTML = `
+                <header>
+                    <h1>لوحة تحكم <span>الصيرفي دوبلكس</span></h1>
+                    <p><i class="fas fa-user-shield"></i> مرحبًا بك، مسؤول VIP</p>
+                </header>
+                
+                <div class="admin-controls">
+                    <h2><i class="fas fa-tools"></i> أدوات الإدارة</h2>
+                    <button onclick="addNewProperty()"><i class="fas fa-plus"></i> إضافة عقار جديد</button>
+                    <button onclick="alert('سيتم إضافة هذه الميزة قريباً')"><i class="fas fa-edit"></i> إدارة العقارات</button>
+                    <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+                </div>
+                
+                <h2><i class="fas fa-home"></i> العقارات المتاحة</h2>
+                <div class="properties-grid" id="propertiesGrid">
+                    <!-- العقارات -->
+                </div>
+            `;
+            
+            loadProperties();
+        }
+
+        function renderGuestDashboard() {
+            const dashboard = document.getElementById('dashboard');
+            dashboard.innerHTML = `
+                <header>
+                    <h1>مرحبًا بكم في <span>الصيرفي دوبلكس</span></h1>
+                    <p><i class="fas fa-eye"></i> عرض العقارات المتاحة</p>
+                    <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+                </header>
+                
+                <h2><i class="fas fa-home"></i> العقارات المتاحة</h2>
+                <div class="properties-grid" id="propertiesGrid">
+                    <!-- العقارات -->
+                </div>
+            `;
+            
+            loadProperties();
+        }
+
+        function loadProperties() {
+            const properties = [
+                {
+                    title: "فيلا فاخرة",
+                    description: "فيلا بمساحة 400 م² بحديقة خاصة وحمام سباحة",
+                    price: "5,000,000 جنيه",
+                    location: "القاهرة الجديدة"
+                },
+                {
+                    title: "شقة دوبلكس",
+                    description: "دوبلكس بمساحة 220 م² بإطلالة على النيل",
+                    price: "3,200,000 جنيه",
+                    location: "الزمالك"
+                },
+                {
+                    title: "شقة مميزة",
+                    description: "شقة بمساحة 180 م² في برج فاخر",
+                    price: "2,800,000 جنيه",
+                    location: "مدينة نصر"
+                }
+            ];
+            
+            const grid = document.getElementById('propertiesGrid');
+            grid.innerHTML = '';
+            
+            properties.forEach(property => {
+                const card = document.createElement('div');
+                card.className = 'property-card';
+                card.innerHTML = `
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMzQ5OGRiIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7Zhtin2YbYqiDYp9mE2YHZitivPC90ZXh0Pjwvc3ZnPg==" alt="${property.title}">
+                    <div class="property-info">
+                        <h3><i class="fas fa-home"></i> ${property.title}</h3>
+                        <p><i class="fas fa-info-circle"></i> ${property.description}</p>
+                        <p><i class="fas fa-tag"></i> <strong>السعر:</strong> ${property.price}</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>الموقع:</strong> ${property.location}</p>
+                        <button onclick="alert('سيتم الاتصال بك قريباً')" style="background: linear-gradient(45deg, #e74c3c, #c0392b);">
+                            <i class="fas fa-phone"></i> استفسر عن هذا العقار
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function addNewProperty() {
+            const title = prompt("أدخل عنوان العقار:");
+            const description = prompt("أدخل وصف العقار:");
+            const price = prompt("أدخل سعر العقار:");
+            const location = prompt("أدخل موقع العقار:");
+            
+            if (title && description && price && location) {
+                alert("تمت إضافة العقار بنجاح!");
+                loadProperties();
+            }
+        }
+
+        function logout() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'block';
+            document.getElementById('loginForm').reset();
+        }
+    </script>
+</body>
+</html> 

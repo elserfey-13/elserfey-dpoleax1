@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصيرفي دوبلكس - يعمل بدون إنترنت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 50%, #2c3e50 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 450px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #2980b9, #2c3e50);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        h1 span {
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+            text-align: right;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        button {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: linear-gradient(45deg, #2980b9, #2c3e50);
+            transform: translateY(-2px);
+        }
+        
+        .contact-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 4px solid #3498db;
+        }
+        
+        .contact-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .contact-info p {
+            margin: 8px 0;
+            color: #555;
+        }
+        
+        .contact-info strong {
+            color: #3498db;
+        }
+        
+        .dashboard {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .dashboard header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .dashboard header h1 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .dashboard header h1 span {
+            color: #ecf0f1;
+        }
+        
+        .admin-controls {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            border: 2px solid #3498db;
+            text-align: center;
+        }
+        
+        .admin-controls h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .admin-controls button {
+            margin: 5px;
+            width: auto;
+            padding: 10px 20px;
+        }
+        
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .property-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        
+        .property-info {
+            padding: 20px;
+        }
+        
+        .property-info h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .property-info p {
+            margin: 8px 0;
+            color: #555;
+        }
+        
+        .contact-property {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            margin-top: 15px;
+        }
+        
+        .contact-property:hover {
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+        }
+        
+        .success-message {
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: none;
+        }
+        
+        .error-message {
+            background: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة تسجيل الدخول -->
+    <div class="container" id="loginContainer">
+        <h1>مرحبًا بكم في <span>الصيرفي دوبلكس</span></h1>
+        <p>أفضل المنصات لعرض العقارات الفاخرة</p>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">اسم المستخدم:</label>
+                <input type="text" id="username" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">كلمة المرور:</label>
+                <input type="password" id="password" required>
+            </div>
+            
+            <button type="submit">تسجيل الدخول</button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            تم تسجيل الدخول بنجاح!
+        </div>
+        
+        <div class="error-message" id="errorMessage">
+            خطأ في اسم المستخدم أو كلمة المرور!
+        </div>
+
+        <div class="contact-info">
+            <h3>معلومات الاتصال:</h3>
+            <p><strong>الاسم:</strong> محمود الصيرفي</p>
+            <p><strong>الهاتف:</strong> 01000315366</p>
+            <p><strong>البريد الإلكتروني:</strong> info@alserfi-duplex.com</p>
+            <p><strong>العنوان:</strong> القاهرة، مصر</p>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div class="dashboard" id="dashboard">
+        <!-- سيتم إضافة المحتوى هنا -->
+    </div>
+
+    <script>
+        // بيانات الاعتماد
+        const VIP_USER = {
+            username: "vip",
+            password: "1"
+        };
+
+        // معالجة تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // إخفاء الرسائل السابقة
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            if (username === VIP_USER.username && password === VIP_USER.password) {
+                successMessage.style.display = 'block';
+                setTimeout(() => {
+                    showDashboard(true);
+                }, 1000);
+            } else {
+                errorMessage.style.display = 'block';
+            }
+        });
+
+        function showDashboard(isAdmin) {
+            document.getElementById('loginContainer').style.display = 'none';
+            const dashboard = document.getElementById('dashboard');
+            dashboard.style.display = 'block';
+            
+            if (isAdmin) {
+                renderAdminDashboard();
+            } else {
+                renderGuestDashboard();
+            }
+        }
+
+        function renderAdminDashboard() {
+            const dashboard = document.getElementById('dashboard');
+            dashboard.innerHTML = `
+                <header>
+                    <h1>لوحة تحكم <span>الصيرفي دوبلكس</span></h1>
+                    <p>مرحبًا بك، مسؤول VIP</p>
+                </header>
+                
+                <div class="admin-controls">
+                    <h2>أدوات الإدارة</h2>
+                    <button onclick="addNewProperty()">إضافة عقار جديد</button>
+                    <button onclick="alert('سيتم إضافة هذه الميزة قريباً')">إدارة العقارات</button>
+                    <button onclick="logout()">تسجيل الخروج</button>
+                </div>
+                
+                <h2>العقارات المتاحة</h2>
+                <div class="properties-grid" id="propertiesGrid">
+                    <!-- العقارات -->
+                </div>
+            `;
+            
+            loadProperties();
+        }
+
+        function renderGuestDashboard() {
+            const dashboard = document.getElementById('dashboard');
+            dashboard.innerHTML = `
+                <header>
+                    <h1>مرحبًا بكم في <span>الصيرفي دوبلكس</span></h1>
+                    <p>عرض العقارات المتاحة</p>
+                    <button onclick="logout()">تسجيل الخروج</button>
+                </header>
+                
+                <h2>العقارات المتاحة</h2>
+                <div class="properties-grid" id="propertiesGrid">
+                    <!-- العقارات -->
+                </div>
+            `;
+            
+            loadProperties();
+        }
+
+        function loadProperties() {
+            const properties = [
+                {
+                    id: 1,
+                    title: "فيلا فاخرة",
+                    description: "فيلا بمساحة 400 م² بحديقة خاصة وحمام سباحة",
+                    price: "5,000,000 جنيه",
+                    location: "القاهرة الجديدة",
+                    features: ["4 غرف نوم", "3 حمامات", "مطبخ مجهز", "حديقة خاصة"]
+                },
+                {
+                    id: 2,
+                    title: "شقة دوبلكس",
+                    description: "دوبلكس بمساحة 220 م² بإطلالة على النيل",
+                    price: "3,200,000 جنيه",
+                    location: "الزمالك",
+                    features: ["3 غرف نوم", "2 حمامات", "مطبخ مفتوح", "إطلالة على النيل"]
+                },
+                {
+                    id: 3,
+                    title: "شقة مميزة",
+                    description: "شقة بمساحة 180 م² في برج فاخر",
+                    price: "2,800,000 جنيه",
+                    location: "مدينة نصر",
+                    features: ["3 غرف نوم", "2 حمامات", "مطبخ مجهز", "مصعد خاص"]
+                }
+            ];
+            
+            const grid = document.getElementById('propertiesGrid');
+            grid.innerHTML = '';
+            
+            properties.forEach(property => {
+                const card = document.createElement('div');
+                card.className = 'property-card';
+                card.innerHTML = `
+                    <div style="width: 100%; height: 200px; background: #3498db; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px;">
+                        صورة ${property.title}
+                    </div>
+                    <div class="property-info">
+                        <h3>🏠 ${property.title}</h3>
+                        <p>📝 ${property.description}</p>
+                        <p>💰 <strong>السعر:</strong> ${property.price}</p>
+                        <p>📍 <strong>الموقع:</strong> ${property.location}</p>
+                        <div style="margin: 15px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                            <h4>⭐ المميزات:</h4>
+                            <ul style="list-style: none; padding: 0;">
+                                ${property.features.map(feature => `<li>✅ ${feature}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <button class="contact-property" onclick="contactAboutProperty('${property.title}')">
+                            📞 استفسر عن هذا العقار
+                       button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function addNewProperty() {
+            const title = prompt("أدخل عنوان العقار:");
+            const description = prompt("أدخل وصف العقار:");
+            const price = prompt("أدخل سعر العقار:");
+            const location = prompt("أدخل موقع العقار:");
+            
+            if (title && description && price && location) {
+                alert("تمت إضافة العقار بنجاح!");
+                loadProperties();
+            }
+        }
+
+        function contactAboutProperty(propertyTitle) {
+            alert(`سيتم الاتصال بك قريباً بخصوص: ${propertyTitle}\n\nمحمود الصيرفي\n01000315366`);
+        }
+
+        function logout() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'block';
+            document.getElementById('loginForm').reset();
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+    </script>
+</body>
+</html> 

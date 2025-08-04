@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصيرفي دوبلكس - تسجيل الدخول</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <header>
+            <div class="logo-section">
+                <i class="fas fa-building fa-3x logo-icon"></i>
+                <h1>مرحبًا بكم في <span>الصيرفي دوبلكس</span></h1>
+            </div>
+            <p><i class="fas fa-star"></i> أفضل المنصات لعرض العقارات الفاخرة <i class="fas fa-star"></i></p>
+        </header>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username"><i class="fas fa-user"></i> اسم المستخدم:</label>
+                <input type="text" id="username" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password"><i class="fas fa-lock"></i> كلمة المرور:</label>
+                <input type="password" id="password" required>
+            </div>
+            
+            <button type="submit"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+        </form>
+
+        <div class="additional-options">
+            <button class="create-account-btn" onclick="showCreateAccount()">
+                <i class="fas fa-user-plus"></i> إنشاء حساب جديد
+            </button>
+        </div>
+
+        <div class="contact-section">
+            <button class="contact-btn" onclick="showContactInfo()">
+                <i class="fas fa-phone"></i> الاتصال بنا
+            </button>
+        </div>
+    </div>
+
+    <!-- نموذج إنشاء الحساب -->
+    <div id="createAccountModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('createAccountModal')">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> إنشاء حساب جديد</h2>
+            <form id="createAccountForm">
+                <div class="input-group">
+                    <label for="newUsername"><i class="fas fa-user"></i> اسم المستخدم:</label>
+                    <input type="text" id="newUsername" required>
+                </div>
+                <div class="input-group">
+                    <label for="newEmail"><i class="fas fa-envelope"></i> البريد الإلكتروني:</label>
+                    <input type="email" id="newEmail" required>
+                </div>
+                <div class="input-group">
+                    <label for="newPassword"><i class="fas fa-lock"></i> كلمة المرور:</label>
+                    <input type="password" id="newPassword" required>
+                </div>
+                <div class="input-group">
+                    <label for="confirmPassword"><i class="fas fa-lock"></i> تأكيد كلمة المرور:</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit"><i class="fas fa-save"></i> إنشاء الحساب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة معلومات الاتصال -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('contactModal')">&times;</span>
+            <h2><i class="fas fa-phone"></i> معلومات الاتصال</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-user-tie"></i>
+                    <span>محمود الصيرفي</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>01000315366</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>info@alserfi-duplex.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>القاهرة، مصر</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // معالجة الأخطاء العامة
+        window.onerror = function(msg, url, lineNo, columnNo, error) {
+            console.error('خطأ في JavaScript:', msg, 'في السطر:', lineNo);
+            return false;
+        };
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
